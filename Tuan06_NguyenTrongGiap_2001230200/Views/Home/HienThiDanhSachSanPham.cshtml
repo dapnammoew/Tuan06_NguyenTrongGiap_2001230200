@@ -1,0 +1,32 @@
+﻿@model Tuan06_NguyenTrongGiap_2001230200.ViewModels.SanPham_Loai_ViewModel
+@{
+    ViewBag.Title = "HienThiDanhSachSanPham";
+}
+
+<div class="container">
+    <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+    <div class="card-container">
+        <div>
+            <h3>Danh sach loai</h3>
+            <ul>
+                @foreach (var item in Model.loais)
+                {
+                    <li><a href="/Home/HienThiDanhSachSanPham?maLoai=@item.MaLoai">@item.TenLoai</a></li>
+                }
+            </ul>
+        </div>
+        @foreach (var item in Model.sanPhams)
+        {
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="@item.Hinh" alt="Sản phẩm 1" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">@item.TenSP</h3>
+                    <p class="card-text">Giá: @item.Gia</p>
+                    <a href="/Home/ChiTietSachSanPham?maSanPham=@item.MaSanPham" class="card-button">Xem Chi Tiết</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
